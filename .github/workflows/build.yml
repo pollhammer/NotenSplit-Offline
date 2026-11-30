@@ -2,15 +2,8 @@ name: Android APK
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'app/**'
-      - 'build.gradle'
-      - 'settings.gradle'
+    branches: [main]
   pull_request:
-    paths:
-      - 'app/**'
-      - 'build.gradle'
-      - 'settings.gradle'
 permissions:
   contents: read
 jobs:
@@ -29,8 +22,13 @@ jobs:
           gradle-version: '8.9'
       - run: bash tests/test.sh
       - run: gradle --no-daemon :app:assembleDebug
+      - run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions app/build/outputs/apk/debug/app-debug.apk | tee permissions.txt
+          if grep -F 'android.permission.INTERNET' permissions.txt; then exit 1; fi
+          cp app/build/outputs/apk/debug/app-debug.apk NotenSplit-Offline.apk
       - uses: actions/upload-artifact@v4
         with:
           name: NotenSplit-Offline-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: NotenSplit-Offline.apk
           if-no-files-found: error
