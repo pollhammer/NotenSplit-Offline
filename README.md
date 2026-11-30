@@ -3,93 +3,112 @@
 <img src="logo/logo.svg" width="800" alt="NotenSplit Offline Logo">
 
 # NotenSplit Offline <br>v0.2.1
-**PDF scores ➔ individual sheet music parts**<br>
+**PDF-Partituren ➔ Einzelstimmen**<br>
 [APK by Manuel Pollhammer 2026](https://www.pollhammer.org)
 
 ![Android](https://img.shields.io/badge/Android-5.0%2B-3DDC84?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.2.1-176c65)
-![Offline](https://img.shields.io/badge/Internet%20permission-none-success)
-![Cost](https://img.shields.io/badge/cost-free-success)
+![Version](https://img.shields.io/badge/Version-0.2.1-176c65)
+![Offline](https://img.shields.io/badge/Internetberechtigung-Keine-success)
+![Kosten](https://img.shields.io/badge/Kosten-Kostenlos-success)
 
 </div>
 
 ---
 
-## 🚀 What is NotenSplit Offline?
+## 🚀 Was ist NotenSplit Offline?
 
-**NotenSplit Offline** is a free Android utility designed to separate PDF music scores into individual instrument or vocal parts directly on a smartphone or tablet. Inspired by the workflow of [Partifi](https://partifi.org/), it is an independent Android implementation with entirely local PDF processing, without registration, advertising or an internet permission.
+**NotenSplit Offline** ist eine kostenlose Android-Anwendung zur Aufteilung von PDF-Partituren in einzelne Instrumental- oder Gesangsstimmen – direkt auf dem Smartphone oder Tablet.
 
-## 📦 Components
+Inspiriert von der Funktionsweise der Webanwendung [Partifi](https://partifi.org/), wurde NotenSplit Offline als eigenständige Android-Anwendung entwickelt. Die gesamte PDF-Verarbeitung erfolgt lokal auf dem Gerät – ohne Registrierung, Werbung oder Internetberechtigung.
 
-* **NotenSplit Offline APK:** Interactive Android editor, PDF import, staff markers, part assignment, local projects and export.
-* **StaffDetector.java:** Heuristic staff and whitespace detection, including a two-staff piano mode.
-* **PDFBox-Android:** Locally bundled PDF library for vector-based extraction and original-quality output.
-* **GitHub Actions:** Automated APK compilation, staff-detection tests, signature verification and internet-permission checks.
+## 📦 Komponenten
 
-## 📝 Usage Modes
+* **NotenSplit Offline APK:** Interaktiver Android-Editor mit PDF-Import, bearbeitbaren Trennlinien, Stimmenzuweisung, lokaler Projektverwaltung und Exportfunktion.
+* **StaffDetector.java:** Algorithmus zur heuristischen Erkennung von Notensystemen und geeigneten Zwischenräumen, einschließlich eines speziellen Modus für zweizeilige Klaviernotation.
+* **PDFBox-Android:** Lokal integrierte PDF-Bibliothek zur vektorbasierten Extraktion von Notenausschnitten und Ausgabe in Originalqualität.
+* **GitHub Actions:** Automatisierte APK-Erstellung, Tests der Notensystemerkennung, Signaturprüfung und Kontrolle der Internetberechtigungen.
 
-1. **Manual separation:** Open a PDF, adjust red markers and assign names to the selected score sections.
-2. **Automatic staff detection:** Detect staff boundaries; choose individual staves or paired piano staves in the menu.
-3. **Recurring instrumentation:** Assign a repeated sequence of instruments or voices and save reusable presets. Use `all` for shared material or `skip` to omit a section.
-4. **Preview and export:** Select a voice, preview the result and export individual A4 PDFs to a local folder.
-5. **Project management:** Reopen, rename or delete individual projects; clear the entire local project list after confirmation.
+## 📝 Bedienung und Funktionsmodi
 
----
+1. **Manuelle Stimmtrennung:**  
+   Eine PDF-Partitur öffnen, die roten Trennlinien anpassen und den ausgewählten Notenabschnitten entsprechende Stimmenbezeichnungen zuweisen.
 
-## 🛠️ New in v0.2.1: Developer Identity & Repository Integration
+2. **Automatische Notensystemerkennung:**  
+   Automatische Erkennung geeigneter Trennstellen zwischen den Notensystemen. Über das Menü kann zwischen einzelnen Notensystemen und zusammengehörigen Klaviersystemen gewählt werden.
 
-* **Developer credit:** APK by Manuel Pollhammer 2026, linked directly to [pollhammer.org](https://www.pollhammer.org).
-* **GitHub repository shortcut:** Open the official project repository from the app menu, below Reset Zoom.
-* **Offline architecture retained:** Both optional links open the external browser; the app itself still has no internet permission.
-* **Project documentation:** README structured in the style of [Office-Morph](https://github.com/pollhammer/office-morph), with an updated project banner, description and installation instructions.
+3. **Wiederkehrende Besetzungen:**  
+   Wiederkehrende Instrumenten- oder Gesangsstimmen automatisch zuweisen und individuelle Besetzungen als wiederverwendbare Vorlagen speichern. Mit `all` können gemeinsame Notenabschnitte allen Stimmen zugeordnet werden. Mit `skip` lassen sich einzelne Abschnitte von der Ausgabe ausschließen.
 
----
+4. **Vorschau und Export:**  
+   Eine Stimme auswählen, das Ergebnis in der Vorschau kontrollieren und die erzeugten Einzelstimmen als separate PDF-Dateien im A4-Format in einem lokalen Ordner speichern.
 
-## ✨ Key Features
-
-* **Smart Staff Detection:** Finds potential cut positions in the whitespace between staves.
-* **Manual Marker Editing:** Add, remove or drag separators to fine-tune the extraction.
-* **Zoom:** Enlarge the score up to 350% with horizontal scrolling.
-* **Reusable Presets:** Store and reuse typical instrumental or vocal lineups.
-* **Original Quality:** Vector-based PDF export preserves source vectors and embedded images where supported.
-* **Raster Mode:** Export only visible rendered score sections as an alternative.
-* **A4 Layout:** Automatically arrange selected score sections on output pages.
-* **Progress Feedback:** Percentage and page/part status during preview, assignment and export.
-* **Local Project Storage:** Save work on-device, with explicit confirmation before permanent deletion.
-* **No Ads, No Account:** Core functions operate entirely offline.
+5. **Projektverwaltung:**  
+   Gespeicherte Projekte erneut öffnen, umbenennen oder einzeln löschen. Alternativ kann die gesamte lokale Projektliste nach einer Sicherheitsabfrage geleert werden.
 
 ---
 
-## 📋 Prerequisites & Installation
+## 🛠️ Neu in v0.2.1: Entwicklerkennzeichnung und GitHub-Integration
 
-* Android 5.0 (API 21) or higher.
-* A locally accessible PDF score and available storage.
-* Download the latest successful **NotenSplit-Offline-0.2.1-APK** artifact from [GitHub Actions](https://github.com/pollhammer/NotenSplit-Offline/actions), extract the ZIP and open the APK. Android may request permission to install from this source.
-* This is a debug-signed test build. v0.2.1 uses a separate application ID to protect existing v0.1 and v0.2 projects against accidental data loss; those projects remain in their original apps and are not migrated automatically.
+* **Entwicklerhinweis:** Der Schriftzug „APK by Manuel Pollhammer 2026“ befindet sich direkt unterhalb des Anwendungstitels und ist mit [pollhammer.org](https://www.pollhammer.org) verlinkt.
+* **GitHub-Direktzugriff:** Das offizielle Projekt-Repository kann direkt über das Anwendungsmenü unterhalb des Menüpunktes „Zoom zurücksetzen“ geöffnet werden.
+* **Offline-Funktionalität bleibt erhalten:** Beide optionalen Verlinkungen werden im externen Browser geöffnet. Die Anwendung selbst benötigt weiterhin keine Internetberechtigung.
+* **Überarbeitete Projektdokumentation:** Neu gestaltete README im Stil von [Office-Morph](https://github.com/pollhammer/office-morph), einschließlich aktualisierter Projektgrafik, Beschreibung und Installationsanleitung.
 
-## ⚙️ Build from Source
+---
 
-JDK 17, Android SDK 35 and Gradle 8.9 are required for a local build.
+## ✨ Die wichtigsten Funktionen
+
+* **Intelligente Notensystemerkennung:** Automatische Ermittlung geeigneter Trennstellen in den freien Zwischenräumen der Notensysteme.
+* **Manuelle Bearbeitung der Trennlinien:** Trennlinien können hinzugefügt, entfernt oder durch Ziehen individuell positioniert werden.
+* **Zoom-Funktion:** Vergrößerung der Partitur auf bis zu 350 % mit horizontaler Bildlaufmöglichkeit.
+* **Wiederverwendbare Besetzungsvorlagen:** Individuelle Instrumental- und Gesangsbesetzungen speichern und bei weiteren Projekten erneut verwenden.
+* **PDF-Export in Originalqualität:** Vektorbasierte PDF-Ausgabe unter Beibehaltung der ursprünglichen Vektorgrafiken und eingebetteten Bilder, sofern das Ausgangsdokument dies unterstützt.
+* **Rastermodus:** Alternative PDF-Ausgabe, bei der ausschließlich die sichtbaren Notenausschnitte als gerenderte Bilder übernommen werden.
+* **Automatisches A4-Seitenlayout:** Platzsparende Anordnung der ausgewählten Notenabschnitte auf den Ausgabeseiten.
+* **Fortschrittsanzeige:** Prozentuale Anzeige des Bearbeitungsfortschritts sowie der aktuellen Seite beziehungsweise Stimme während der Vorschauerstellung, Stimmenzuweisung und des PDF-Exports.
+* **Lokale Projektspeicherung:** Automatische Speicherung der Bearbeitungen direkt auf dem Gerät. Dauerhaftes Löschen erfolgt ausschließlich nach ausdrücklicher Bestätigung.
+* **Keine Werbung, kein Benutzerkonto:** Sämtliche Kernfunktionen stehen kostenlos und vollständig offline zur Verfügung.
+
+---
+
+## 📋 Systemvoraussetzungen und Installation
+
+* Android 5.0 (API 21) oder höher.
+* Eine lokal verfügbare PDF-Partitur sowie ausreichend freier Gerätespeicher.
+* Das aktuelle, erfolgreich erstellte Build-Artefakt **NotenSplit-Offline-0.2.1-APK** unter [GitHub Actions](https://github.com/pollhammer/NotenSplit-Offline/actions) herunterladen, die ZIP-Datei entpacken und die enthaltene APK öffnen. Gegebenenfalls muss die Installation aus dieser Quelle in den Android-Einstellungen erlaubt werden.
+* Bei dieser Version handelt es sich um eine mit einem Debug-Schlüssel signierte Testversion. Version 0.2.1 verwendet eine eigenständige Anwendungs-ID, um bereits vorhandene Projekte aus den Versionen 0.1 und 0.2 vor unbeabsichtigtem Datenverlust zu schützen. Bestehende Projekte bleiben in den jeweiligen Vorgängerversionen erhalten und werden nicht automatisch übernommen.
+
+## ⚙️ APK aus dem Quellcode erstellen
+
+Für die lokale Erstellung der APK werden folgende Entwicklungswerkzeuge benötigt:
+
+* Java Development Kit (JDK) 17
+* Android SDK 35
+* Gradle 8.9
 
 ```bash
 bash tests/test.sh
 gradle --no-daemon :app:assembleDebug
 ```
 
-The automated workflow checks APK signatures and verifies the absence of `android.permission.INTERNET`.
+Der automatisierte Build-Prozess überprüft die APK-Signatur und stellt sicher, dass die Anwendung über keine Internetberechtigung (`android.permission.INTERNET`) verfügt.
 
-## ⚠️ Limitations
+## ⚠️ Technische Einschränkungen
 
-Staff recognition is heuristic, not optical music recognition. Inspect and adjust markers before exporting. Original-quality PDF export uses clipping: hidden source content may remain embedded. Choose raster mode if only visible content should be retained. The app does not reproduce every Partifi feature, and device-level validation of each update is recommended.
+Die automatische Notensystemerkennung basiert auf heuristischen Algorithmen und stellt keine vollständige optische Musikerkennung (Optical Music Recognition, OMR) dar. Daher sollten die automatisch ermittelten Trennlinien vor dem Export kontrolliert und gegebenenfalls manuell angepasst werden.
 
-## 🔗 Links
+Der PDF-Export in Originalqualität verwendet Ausschnittmasken. Dabei können ausgeblendete Inhalte des ursprünglichen PDF-Dokuments technisch weiterhin eingebettet bleiben. Wenn ausschließlich die sichtbaren Notenausschnitte in der exportierten PDF-Datei enthalten sein sollen, empfiehlt sich die Verwendung des Rastermodus.
 
-* **Developer:** [www.pollhammer.org](https://www.pollhammer.org)
-* **Repository:** [pollhammer/NotenSplit-Offline](https://github.com/pollhammer/NotenSplit-Offline)
-* **APK builds:** [GitHub Actions](https://github.com/pollhammer/NotenSplit-Offline/actions)
+NotenSplit Offline bildet nicht sämtliche Funktionen der Webanwendung Partifi ab. Es wird empfohlen, jede neue Anwendungsversion vor dem produktiven Einsatz auf dem jeweiligen Android-Gerät zu testen.
+
+## 🔗 Weiterführende Links
+
+* **Entwickler:** [www.pollhammer.org](https://www.pollhammer.org)
+* **GitHub-Repository:** [pollhammer/NotenSplit-Offline](https://github.com/pollhammer/NotenSplit-Offline)
+* **APK-Downloads und Build-Prozesse:** [GitHub Actions](https://github.com/pollhammer/NotenSplit-Offline/actions)
 * **Inspiration:** [Partifi](https://partifi.org/)
-* **PDF library:** [PDFBox-Android](https://github.com/TomRoush/PdfBox-Android) (Apache License 2.0)
+* **Integrierte PDF-Bibliothek:** [PDFBox-Android](https://github.com/TomRoush/PdfBox-Android) (Apache-Lizenz 2.0)
 
 ---
 
-**Developed by Manuel Pollhammer | Release 2026**
+**Entwickelt von Manuel Pollhammer | Veröffentlichung 2026**
