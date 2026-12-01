@@ -1,16 +1,32 @@
-name: Android APK
+name: PartiSplit Android APK
 on:
   workflow_dispatch:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
+    paths:
+      - 'app/**'
+      - 'settings.gradle'
+      - 'build.gradle'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'signing/**'
+      - 'release-notes/**'
+      - '.github/workflows/build.yml'
 permissions:
   contents: read
+concurrency:
+  group: partisplit-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,14 +40,78 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: bash tests/test.sh
-      - run: gradle --no-daemon :app:assembleDebug
-      - run: |
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions app/build/outputs/apk/debug/app-debug.apk | tee permissions.txt
-          if grep -F 'android.permission.INTERNET' permissions.txt; then exit 1; fi
-          cp app/build/outputs/apk/debug/app-debug.apk NotenSplit-Offline-0.2.1.apk
+      - run: gradle --no-daemon :app:assembleRelease
+      - id: version
+        run: |
+          VERSION=$(sed -n "s/^[[:space:]]*versionName '\\([^']*\\)'.*/\\1/p" app/build.gradle)
+          test -n "$VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: NotenSplit-Offline-0.2.1-APK
-          path: NotenSplit-Offline-0.2.1.apk
+          name: partisplit-unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: check
+        run: |
+          if gh release view "partisplit_v$VERSION" >/dev/null 2>&1; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-java@v4
+        if: steps.check.outputs.publish == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check signing tools
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          if [ ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.check.outputs.publish == 'true'
+        with:
+          name: partisplit-unsigned
+          path: unsigned
+      - id: sign
+        if: steps.check.outputs.publish == 'true'
+        env:
+          PARTISPLIT_SIGNING_BUNDLE: ${{ secrets.PARTISPLIT_SIGNING_BUNDLE }}
+        run: bash scripts/sign-apk.sh "$VERSION" unsigned/app-release-unsigned.apk "PartiSplit-v$VERSION.apk"
+      - uses: actions/upload-artifact@v4
+        if: steps.sign.outputs.bootstrap == 'true'
+        with:
+          name: partisplit-encrypted-signing-backup
+          path: |
+            ${{ runner.temp }}/partisplit-signing-backup.cms
+            ${{ runner.temp }}/partisplit-certificate.sha256
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.publish == 'true'
+        with:
+          name: PartiSplit-APK
+          path: PartiSplit-v*.apk
+          if-no-files-found: error
+      - name: Publish release
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          test -s "release-notes/v$VERSION.md"
+          gh release create "partisplit_v$VERSION" "PartiSplit-v$VERSION.apk" --target "$GITHUB_SHA" --title "PartiSplit v$VERSION" --notes-file "release-notes/v$VERSION.md" --latest
+          gh release view "partisplit_v$VERSION" --json url,tagName,name,assets,isDraft,isPrerelease

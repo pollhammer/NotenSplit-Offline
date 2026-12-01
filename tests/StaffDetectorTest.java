@@ -1,4 +1,4 @@
-import at.notensplit.offline.StaffDetector;
+import org.pollhammer.partisplit.StaffDetector;
 import java.util.*;
 public class StaffDetectorTest {
  public static void main(String[] args) {

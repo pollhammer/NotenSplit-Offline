@@ -1,4 +1,4 @@
-package at.notensplit.offline;
+package org.pollhammer.partisplit;
 import java.util.ArrayList;
 import java.util.List;
 public final class StaffDetector {
