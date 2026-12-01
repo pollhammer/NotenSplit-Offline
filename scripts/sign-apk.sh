@@ -28,8 +28,9 @@ else
   exit 1
 fi
 "$tools/zipalign" -f -p 4 "$unsigned" "$tmp/aligned.apk"
+cp "$tmp/password.txt" "$tmp/key-password.txt"
 "$tools/apksigner" sign --ks "$tmp/signing.p12" --ks-key-alias partisplit \
-  --ks-pass "file:$tmp/password.txt" --key-pass "file:$tmp/password.txt" \
+  --ks-pass "file:$tmp/password.txt" --key-pass "file:$tmp/key-password.txt" \
   --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
   --out "$output" "$tmp/aligned.apk"
 "$tools/apksigner" verify --verbose --print-certs "$output" | tee "$tmp/verify.txt"
