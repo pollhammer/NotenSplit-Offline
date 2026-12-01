@@ -4,7 +4,7 @@
 
 # PartiSplit <br>v0.3.0
 **PDF scores ➔ individual sheet music parts**<br>
-[APK by Manuel Pollhammer](https://www.pollhammer.org)
+[Manuel Pollhammer](https://www.pollhammer.org)
 
 ![Android](https://img.shields.io/badge/Android-5.0%2B-3DDC84?logo=android&logoColor=white)
 ![Version](https://img.shields.io/badge/version-0.3.0-176c65)
