@@ -20,7 +20,7 @@
 
 ## 🚀 What is PartiSplit?
 
-**PartiSplit** is a free Android utility designed to separate PDF music scores into individual instrumental or vocal parts directly on a smartphone or tablet. Inspired by [Partifi](https://partifi.org/), it provides an independent mobile editor with entirely local PDF processing, without registration, advertising or internet permission.
+**PartiSplit** is a free Android utility designed to separate PDF music scores into individual instrumental or vocal parts directly on a smartphone or tablet. **Inspired by [Partifi](https://partifi.org/)**, it provides an independent mobile editor with entirely local PDF processing, without registration, advertising or internet permission.
 
 ## 📦 Components
 
