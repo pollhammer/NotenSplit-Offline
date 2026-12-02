@@ -1,1 +1,1 @@
-Free offline Android app for splitting PDF music scores into individual parts, with bilingual editing, staff detection and high-quality PDF export.
+Free offline Android app for splitting PDF music scores into individual parts, with eight interface languages, staff detection and high-quality PDF export.

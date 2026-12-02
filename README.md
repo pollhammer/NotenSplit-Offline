@@ -2,15 +2,15 @@
 
 <img src="logo/logo.svg" width="800" alt="PartiSplit Logo">
 
-# PartiSplit <br>v0.3.0
+# PartiSplit <br>v0.3.1
 **PDF scores ➔ individual sheet music parts**<br>
 [Manuel Pollhammer](https://www.pollhammer.org)
 
 ![Android](https://img.shields.io/badge/Android-5.0%2B-3DDC84?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.3.0-176c65)
+![Version](https://img.shields.io/badge/version-0.3.1-176c65)
 ![Offline](https://img.shields.io/badge/Internet%20permission-none-success)
 ![Cost](https://img.shields.io/badge/cost-free-success)
-![Languages](https://img.shields.io/badge/languages-EN%20%7C%20DE-blue)
+![Languages](https://img.shields.io/badge/languages-8-blue)
 
 [**Download the latest APK**](../../releases/latest)
 
@@ -34,20 +34,20 @@
 1. **Manual separation:** Open a PDF, adjust red markers and name the selected score sections.
 2. **Automatic staff detection:** Detect staff boundaries; choose individual staves or paired piano staves in the menu.
 3. **Recurring instrumentation:** Assign recurring parts and save reusable presets. Use `all` for shared material or `skip` to omit a section.
-4. **Preview and export:** Select a part for preview. Before exporting, choose one individual part or all parts, then select a local folder.
+4. **Preview and export:** Select a part for preview. Swipe left or right to turn pages, pinch to zoom and drag to pan when enlarged. Before exporting, choose one individual part or all parts, then select a local folder.
 5. **Project management:** Reopen, rename or delete projects, or clear the local project list after confirmation.
-6. **Language:** Use the EN/DE selector at the top right. English is the default; the last selected language is remembered.
+6. **Language:** Use the flag and language selector at the top right. Choose English, German, Italian, Spanish, French, Russian, Japanese or Simplified Chinese. English is the default; the last selected language is remembered.
 
 ---
 
-## 🛠️ New in v0.3.0: PartiSplit & Bilingual Interface
+## 🛠️ New in v0.3.1: Preview Gestures & Internationalization
 
-* **New identity:** The launcher name is always PartiSplit; the version remains visible inside the app.
-* **Bilingual experience:** English and German interface, with instant language switching and persistent preferences.
-* **Selective PDF export:** Choose an individual part or export all parts before selecting a destination.
-* **Update-ready installation:** Stable application ID and dedicated release signing identity for subsequent versions.
-* **Unchanged design:** Existing logo, editor layout, controls and functionality retained.
-* **Developer credit:** Linked developer name without the year.
+* **Swipe Navigation:** Turn preview pages by swiping left or right at normal zoom; the previous/next buttons remain available.
+* **Pinch to Zoom:** Enlarge preview pages up to 500% with two fingers; drag to inspect details when zoomed.
+* **Eight Interface Languages:** English, German, Italian, Spanish, French, Russian, Japanese and Simplified Chinese, with small country flags and persistent language preferences.
+* **Refined Header:** A hyphen separates PartiSplit from the version; the linked developer name is displayed without “APK by”.
+* **Update Compatibility:** Same application ID and release certificate as v0.3.0, retaining existing projects and settings.
+* **Design Continuity:** Existing logo, editor, menus and other functionality retained.
 
 ---
 
@@ -55,7 +55,7 @@
 
 * **Smart Staff Detection:** Finds potential cut positions in the whitespace between staves.
 * **Manual Marker Editing:** Add, remove or drag separators to fine-tune extraction.
-* **Zoom:** Enlarge the score up to 350% with horizontal scrolling.
+* **Zoom:** Enlarge the editor score up to 350% with horizontal scrolling; preview pages support pinch zoom up to 500%.
 * **Reusable Presets:** Store and reuse typical instrumental or vocal lineups.
 * **Original Quality:** Vector-based PDF export preserves source vectors and embedded images where supported.
 * **Raster Mode:** Export only visible rendered score sections as an alternative.
@@ -71,8 +71,8 @@
 * Android 5.0 (API 21) or higher.
 * A locally accessible PDF score and available storage.
 * Download the latest **PartiSplit APK** from [Releases](../../releases/latest) and open it. Android may request permission to install from this source.
-* **One-time transition:** The previous 0.1–0.2.1 test applications used temporary debug signing identities. PartiSplit 0.3.0 is a separate installation. Existing projects stay in the older applications; they are not migrated automatically.
-* **Future updates:** Install a higher version with the same application ID and dedicated signing certificate over PartiSplit. Local projects and preferences are retained when Android accepts the update.
+* **One-time transition:** The previous 0.1–0.2.1 test applications used temporary debug signing identities. PartiSplit 0.3.0 introduced a separate installation. Existing projects stay in the older applications; they are not migrated automatically.
+* **Updates from v0.3.0 onward:** Install a higher version with the same application ID and dedicated signing certificate over PartiSplit. Local projects and preferences are retained when Android accepts the update.
 
 ## ⚙️ Build from Source
 
