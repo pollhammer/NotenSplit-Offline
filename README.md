@@ -45,7 +45,6 @@
 * **Swipe Navigation:** Turn preview pages by swiping left or right at normal zoom; the previous/next buttons remain available.
 * **Pinch to Zoom:** Enlarge preview pages up to 500% with two fingers; drag to inspect details when zoomed.
 * **Eight Interface Languages:** English, German, Italian, Spanish, French, Russian, Japanese and Simplified Chinese, with small country flags and persistent language preferences.
-* **Refined Header:** A hyphen separates PartiSplit from the version; the linked developer name is displayed without “APK by”.
 * **Update Compatibility:** Same application ID and release certificate as v0.3.0, retaining existing projects and settings.
 * **Design Continuity:** Existing logo, editor, menus and other functionality retained.
 
