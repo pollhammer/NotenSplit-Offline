@@ -110,4 +110,5 @@ Staff recognition is heuristic, not optical music recognition. Inspect markers b
 
 ---
 
-**Developed by Manuel Pollhammer**
+**by Manuel Pollhammer | Release 2026** 
+<br> [www.pollhammer.org](https://www.pollhammer.org)
