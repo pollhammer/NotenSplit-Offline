@@ -52,7 +52,7 @@ PartiSplit is inspired by [Partifi](https://partifi.org), a well-established web
 
 ---
 
-## 🛠️ New in v0.3.2: Polish & Updated Menu
+## 🛠️ New in v0.3.2: Language & Menu Update
 
 * **Polish interface:** Polish joins the language selector, bringing the total to nine.
 * **Updated menu:** Help, Settings, Contact and Legal notice have distinct icons. The existing detection, PDF quality, preset, page and zoom options are grouped under Settings.
