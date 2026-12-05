@@ -78,8 +78,6 @@ PartiSplit is inspired by [Partifi](https://partifi.org), a well-established web
 
 ## Screenshots
 
-Select a thumbnail to open the full-size screenshot.
-
 <p align="center">
   <a href="./screenshots/score-editor.jpg"><img src="./screenshots/score-editor.jpg" alt="Score editor with labeled vocal parts" width="145"></a>
   <a href="./screenshots/menu.jpg"><img src="./screenshots/menu.jpg" alt="Main menu with Help, Settings, Contact and Legal notice" width="145"></a>
