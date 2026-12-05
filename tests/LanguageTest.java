@@ -4,7 +4,6 @@ public class LanguageTest {
  String[] keys={"Language",
 "Cancel",
 "Select language",
-"Manuel Pollhammer – open website in browser",
 "Open a score · Everything stays on your device",
 "Open PDF",
 "Projects",
@@ -117,9 +116,18 @@ public class LanguageTest {
 "Error",
 "Swipe to turn pages · Pinch to zoom",
 "OK",
-"GitHub Repository"};
+"Web: ",
+"Settings",
+"Contact",
+"Legal notice",
+"No email app available"};
  for(String k:keys){if(!Languages.has(k))throw new AssertionError(k);for(String c:Languages.CODES){String s=Languages.translate(c,"Deutsch",k);if(s==null||s.isEmpty())throw new AssertionError(c+": "+k);}}
- if(Languages.CODES.length!=8||Languages.index("unknown")!=0)throw new AssertionError("Language selection");
- System.out.println("Language catalog: "+keys.length+" keys, 8 languages verified");
+ if(Languages.CODES.length!=9||Languages.LABELS.length!=9||Languages.SHORT.length!=9||Languages.index("unknown")!=0||!"pl".equals(Languages.CODES[Languages.index("pl")]))throw new AssertionError("Language selection");
+ if(!"Otwórz PDF".equals(Languages.translate("pl","PDF öffnen","Open PDF"))
+   ||!"Ustawienia".equals(Languages.translate("pl","Einstellungen","Settings"))
+   ||!"Informacje prawne".equals(Languages.translate("pl","Impressum","Legal notice"))
+   ||!"PDF öffnen".equals(Languages.translate("de","PDF öffnen","Open PDF")))
+  throw new AssertionError("Polish and German translations");
+ System.out.println("Language catalog: "+keys.length+" keys, "+Languages.CODES.length+" languages verified");
  }
 }

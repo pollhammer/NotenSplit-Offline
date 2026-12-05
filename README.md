@@ -2,15 +2,15 @@
 
 <img src="logo/logo.svg" width="800" alt="PartiSplit Logo">
 
-# PartiSplit <br>v0.3.1
+# PartiSplit <br>v0.3.2
 **PDF scores ➔ individual sheet music parts**<br>
 [Manuel Pollhammer](https://www.pollhammer.org)
 
 ![Android](https://img.shields.io/badge/Android-5.0%2B-3DDC84?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.3.1-176c65)
+![Version](https://img.shields.io/badge/version-0.3.2-176c65)
 ![Offline](https://img.shields.io/badge/Internet%20permission-none-success)
 ![Cost](https://img.shields.io/badge/cost-free-success)
-![Languages](https://img.shields.io/badge/languages-8-blue)
+![Languages](https://img.shields.io/badge/languages-9-blue)
 
 [**Download the latest APK**](../../releases/latest)
 
@@ -48,17 +48,17 @@ PartiSplit is inspired by [Partifi](https://partifi.org), a well-established web
 3. **Recurring instrumentation:** Assign recurring parts and save reusable presets. Use `all` for shared material or `skip` to omit a section.
 4. **Preview and export:** Select a part for preview. Swipe left or right to turn pages, pinch to zoom and drag to pan when enlarged. Before exporting, choose one individual part or all parts, then select a local folder.
 5. **Project management:** Reopen, rename or delete projects, or clear the local project list after confirmation.
-6. **Language:** Use the flag and language selector at the top right. Choose English, German, Italian, Spanish, French, Russian, Japanese or Simplified Chinese. English is the default; the last selected language is remembered.
+6. **Language:** Use the flag and language selector at the top right. Choose English, German, Italian, Spanish, French, Russian, Japanese, Simplified Chinese or Polish. English is the default; the last selected language is remembered.
 
 ---
 
-## 🛠️ New in v0.3.1: Preview Gestures & Internationalization
+## 🛠️ New in v0.3.2: Polish & Updated Menu
 
-* **Swipe Navigation:** Turn preview pages by swiping left or right at normal zoom; the previous/next buttons remain available.
-* **Pinch to Zoom:** Enlarge preview pages up to 500% with two fingers; drag to inspect details when zoomed.
-* **Eight Interface Languages:** English, German, Italian, Spanish, French, Russian, Japanese and Simplified Chinese, with small country flags and persistent language preferences.
-* **Update Compatibility:** Same application ID and release certificate as v0.3.0, retaining existing projects and settings.
-* **Design Continuity:** Existing logo, editor, menus and other functionality retained.
+* **Polish interface:** Polish joins the language selector, bringing the total to nine.
+* **Updated menu:** Help, Settings, Contact and Legal notice have distinct icons. The existing detection, PDF quality, preset, page and zoom options are grouped under Settings.
+* **Contact and legal notice:** Contact opens an email draft. The legal notice contains the developer name, location, website and a link to the PartiSplit repository.
+* **Clearer main screen:** Open PDF, Projects and Menu have a stronger teal tint to distinguish them from the editing controls. The developer credit and website link are now shown only in the legal notice.
+* **Update compatibility:** Same application ID and release certificate as v0.3.1, retaining existing projects and settings.
 
 ---
 

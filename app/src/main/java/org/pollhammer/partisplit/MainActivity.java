@@ -18,6 +18,7 @@ import java.util.concurrent.*;
 public class MainActivity extends Activity {
     private static final int PICK_PDF=10, PICK_FOLDER=11;
     private static final int INK=0xff203044;
+    private static final String SUPPORT_EMAIL="partisplit@pollhammer.org";
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private File root, project;
     private String title="";
@@ -63,12 +64,16 @@ public class MainActivity extends Activity {
     private LinearLayout row(){LinearLayout r=new LinearLayout(this);r.setOrientation(LinearLayout.HORIZONTAL);r.setGravity(Gravity.CENTER_VERTICAL);return r;}
     private TextView text(String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(INK);return t;}
     private Button button(LinearLayout parent,String name,Runnable action){Button b=new Button(this);b.setText(name);b.setAllCaps(false);b.setTextSize(12);b.setMinHeight(dp(38));b.setMinimumHeight(dp(38));b.setPadding(dp(3),0,dp(3),0);b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xffe0ece9));b.setOnClickListener(v->{if(!busy)action.run();});parent.addView(b,new LinearLayout.LayoutParams(0,-2,1));return b;}
+    private void navigationButton(LinearLayout parent,String name,Runnable action){
+        Button b=button(parent,name,action);
+        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xffacd1cb));
+        b.setTextColor(INK);
+    }
     private void buildUI(){
         LinearLayout layout=new LinearLayout(this);layout.setOrientation(1);layout.setPadding(dp(8),dp(5),dp(8),dp(5));layout.setBackgroundColor(0xfff2f5f5);setContentView(layout);
         LinearLayout header=row();layout.addView(header);TextView heading=text("PartiSplit - "+BuildConfig.VERSION_NAME,20);heading.setTypeface(null,Typeface.BOLD);header.addView(heading,new LinearLayout.LayoutParams(0,-2,1));Button language=new Button(this);language.setText(Languages.SHORT[Languages.index(languageCode)]);language.setAllCaps(false);language.setTextSize(12);language.setMinWidth(dp(44));language.setMinimumWidth(dp(44));language.setMinHeight(dp(34));language.setMinimumHeight(dp(34));language.setPadding(dp(6),0,dp(6),0);language.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xffe0ece9));language.setContentDescription(tr("Sprache auswählen","Select language"));language.setOnClickListener(v->chooseLanguage());header.addView(language,new LinearLayout.LayoutParams(-2,-2));
-        TextView credit=text("Manuel Pollhammer",12);credit.setTextColor(0xff176c65);credit.setPaintFlags(credit.getPaintFlags()|Paint.UNDERLINE_TEXT_FLAG);credit.setPadding(0,dp(2),0,dp(4));credit.setContentDescription(tr("Manuel Pollhammer – Homepage im Browser öffnen","Manuel Pollhammer – open website in browser"));credit.setOnClickListener(v->openExternal("https://www.pollhammer.org"));layout.addView(credit);
         status=text(tr("Partitur öffnen · Alles bleibt auf dem Gerät","Open a score · Everything stays on your device"),12);status.setSingleLine(true);status.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);layout.addView(status);
-        LinearLayout top=row();layout.addView(top);button(top,tr("PDF öffnen","Open PDF"),this::pickPdf);button(top,tr("Projekte","Projects"),this::showProjects);button(top,tr("Menü","Menu"),this::menu);
+        LinearLayout top=row();layout.addView(top);navigationButton(top,tr("PDF öffnen","Open PDF"),this::pickPdf);navigationButton(top,tr("Projekte","Projects"),this::showProjects);navigationButton(top,tr("Menü","Menu"),this::menu);
         editor=new LinearLayout(this);editor.setOrientation(1);layout.addView(editor,new LinearLayout.LayoutParams(-1,0,1));
         LinearLayout nav=row();editor.addView(nav);previous=button(nav,tr("‹ Seite","‹ Page"),()->go(pageIndex-1));pageLabel=text("",14);pageLabel.setGravity(Gravity.CENTER);nav.addView(pageLabel,new LinearLayout.LayoutParams(0,-2,1));pageLabel.setOnClickListener(v->jump());next=button(nav,tr("Seite ›","Page ›"),()->go(pageIndex+1));button(nav,"− Zoom",()->setZoom(zoom/1.3f));button(nav,"+ Zoom",()->setZoom(zoom*1.3f));
         LinearLayout bar=row();editor.addView(bar);button(bar,tr("Erkennen","Detect"),()->new AlertDialog.Builder(this).setTitle(tr("Diese Seite neu erkennen?","Detect staves on this page again?")).setMessage(tr("Vorhandene Trennlinien und Namen dieser Seite werden ersetzt.","Existing separators and names on this page will be replaced.")).setNegativeButton(tr("Abbrechen","Cancel"),null).setPositiveButton(tr("Erkennen","Detect"),(d,w)->{PageData p=current();p.reset(detect(preview));selected=-1;changed();}).show());button(bar,tr("+ Linie","+ Line"),()->{addMode=!addMode;refreshHint();});button(bar,tr("− Linie","− Line"),this::removeLine);
@@ -100,7 +105,77 @@ public class MainActivity extends Activity {
     private void deleteTree(File f)throws IOException{File[] children=f.listFiles();if(children!=null)for(File c:children)deleteTree(c);if(f.exists()&&!f.delete())throw new IOException(tr("Löschen fehlgeschlagen: ","Deletion failed: ")+f.getName());}
     private void updateCoverage(){if(progressLabel==null)return;int n=0;for(PageData p:pages.values()){boolean complete=p.initialized;for(String s:p.names)if(s.isEmpty())complete=false;if(complete)n++;}progressLabel.setText(tr("Bearbeitet: ","Completed: ")+n+" / "+pageCount+tr(" Seiten · Zoom "," pages · Zoom ")+Math.round(zoom*100)+" %");}
     private void setZoom(float z){zoom=Math.max(1f,Math.min(3.5f,z));score.requestLayout();score.invalidate();updateCoverage();if(zoom==1)horizontal.scrollTo(0,0);}
-    private void menu(){String[] choices={tr("Hilfe","Help"),tr("Erkennungsmodus: ","Detection mode: ")+(pairMode?tr("Klavier / zwei Systeme","Piano / paired staves"):tr("Einzelne Notenzeilen","Individual staves")),tr("PDF-Qualität: ","PDF quality: ")+(vectorMode?tr("Original (Vektor)","Original (vector)"):tr("Raster / sichtbare Ausschnitte","Raster / visible sections")),tr("Besetzungsvorlagen","Instrumentation presets"),tr("Seitenübersicht","Go to page"),tr("Zoom zurücksetzen","Reset zoom"),tr("GitHub-Repository","GitHub Repository")};new AlertDialog.Builder(this).setTitle(tr("Menü","Menu")).setItems(choices,(d,w)->{switch(w){case 0:help();break;case 1:chooseDetection();break;case 2:chooseQuality();break;case 3:presets();break;case 4:if(project!=null)jump();break;case 5:if(project!=null)setZoom(1);break;case 6:openExternal(BuildConfig.REPOSITORY_URL);break;}}).show();}
+    private void menu(){
+        iconMenu(tr("Menü","Menu"),
+            new String[]{tr("Hilfe","Help"),tr("Einstellungen","Settings"),
+                tr("Kontakt","Contact"),tr("Impressum","Legal notice")},
+            new int[]{R.drawable.ic_menu_help,R.drawable.ic_menu_settings,
+                R.drawable.ic_menu_contact,R.drawable.ic_menu_info},
+            new Runnable[]{this::help,this::settings,this::contact,this::imprint});
+    }
+
+    private void settings(){
+        iconMenu(tr("Einstellungen","Settings"),
+            new String[]{
+                tr("Erkennungsmodus: ","Detection mode: ")+(pairMode?tr("Klavier / zwei Systeme","Piano / paired staves"):tr("Einzelne Notenzeilen","Individual staves")),
+                tr("PDF-Qualität: ","PDF quality: ")+(vectorMode?tr("Original (Vektor)","Original (vector)"):tr("Raster / sichtbare Ausschnitte","Raster / visible sections")),
+                tr("Besetzungsvorlagen","Instrumentation presets"),
+                tr("Seitenübersicht","Go to page"),tr("Zoom zurücksetzen","Reset zoom")},
+            new int[]{R.drawable.ic_menu_detect,R.drawable.ic_menu_pdf,R.drawable.ic_menu_presets,
+                R.drawable.ic_menu_pages,R.drawable.ic_menu_zoom},
+            new Runnable[]{this::chooseDetection,this::chooseQuality,this::presets,this::jump,
+                ()->{if(project!=null)setZoom(1);}});
+    }
+
+    private void iconMenu(String title,String[] choices,int[] icons,Runnable[] actions){
+        AlertDialog.Builder builder=new AlertDialog.Builder(this).setTitle(title);
+        ArrayAdapter<String> adapter=new ArrayAdapter<String>(builder.getContext(),android.R.layout.simple_list_item_1,choices){
+            @Override public View getView(int position,View convertView,ViewGroup parent){
+                TextView label=(TextView)super.getView(position,convertView,parent);
+                android.graphics.drawable.Drawable icon=label.getContext().getDrawable(icons[position]).mutate();
+                icon.setTintList(label.getTextColors());
+                icon.setBounds(0,0,dp(24),dp(24));
+                label.setCompoundDrawablesRelative(icon,null,null,null);
+                label.setCompoundDrawablePadding(dp(16));
+                return label;
+            }
+        };
+        builder.setAdapter(adapter,(d,w)->actions[w].run()).show();
+    }
+
+    private void contact(){
+        Uri email=Uri.parse("mailto:"+SUPPORT_EMAIL);
+        try{startActivity(new Intent(Intent.ACTION_SENDTO,email));}
+        catch(ActivityNotFoundException e){
+            toast(tr("Keine E-Mail-App verfügbar","No email app available")+": "+SUPPORT_EMAIL);
+        }
+    }
+
+    private void imprint(){
+        android.text.SpannableStringBuilder info=new android.text.SpannableStringBuilder("Manuel Pollhammer");
+        int nameEnd=info.length();
+        int flags=android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
+        info.setSpan(new android.text.style.StyleSpan(Typeface.BOLD),0,nameEnd,flags);
+        info.setSpan(new android.text.style.RelativeSizeSpan(1.08f),0,nameEnd,flags);
+        info.append("\n \n");
+        info.setSpan(new android.text.style.RelativeSizeSpan(.3f),nameEnd+1,info.length(),flags);
+        info.append("Puch bei Hallein\nSalzburg\n\n").append(tr("Web: ","Web: "));
+        appendImprintLink(info,"www.pollhammer.org",()->openExternal("https://www.pollhammer.org"));
+        info.append("\nGitHub: ");
+        appendImprintLink(info,"PartiSplit",()->openExternal("https://github.com/pollhammer/PartiSplit"));
+        AlertDialog dialog=new AlertDialog.Builder(this).setTitle(tr("Impressum","Legal notice"))
+            .setMessage(info).setPositiveButton(tr("Schließen","Close"),null).show();
+        TextView message=dialog.findViewById(android.R.id.message);
+        if(message!=null)message.setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
+    }
+
+    private void appendImprintLink(android.text.SpannableStringBuilder info,String label,Runnable open){
+        int start=info.length();
+        info.append(label);
+        info.setSpan(new android.text.style.ClickableSpan(){
+            @Override public void onClick(View widget){open.run();}
+        },start,info.length(),android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
     private void chooseDetection(){new AlertDialog.Builder(this).setTitle(tr("Notensysteme erkennen","Staff detection")).setSingleChoiceItems(new String[]{tr("Einzelne Notenzeilen (Chor, Orchester)","Individual staves (choir, orchestra)"),tr("Je zwei Notenzeilen zusammen (Klavier)","Group two staves (piano)")},pairMode?1:0,(d,w)->{pairMode=w==1;getPreferences(0).edit().putBoolean("pairs",pairMode).apply();d.dismiss();toast(tr("Modus gespeichert. Erkennen für bestehende Seiten erneut wählen.","Mode saved. Choose Detect again for existing pages."));}).setNegativeButton(tr("Schließen","Close"),null).show();}
     private void chooseQuality(){new AlertDialog.Builder(this).setTitle(tr("Exportqualität","Export quality")).setSingleChoiceItems(new String[]{tr("Originalqualität (Vektoren / eingebettete Bilder)","Original quality (vectors / embedded images)"),tr("Raster (nur sichtbare Notenausschnitte)","Raster (visible score sections only)")},vectorMode?0:1,(d,w)->{vectorMode=w==0;getPreferences(0).edit().putBoolean("vector",vectorMode).apply();d.dismiss();if(vectorMode)new AlertDialog.Builder(this).setTitle(tr("Hinweis zur Originalqualität","Original quality notice")).setMessage(tr("Vektor-PDFs verwenden Ausschnittmasken. Nicht sichtbare Inhalte der ursprünglichen Partitur können in der PDF technisch erhalten bleiben. Für vertrauliche Einzelstimmen den Rastermodus verwenden.","Vector PDFs use clipping masks. Hidden contents of the original score may remain embedded in the PDF. Use raster mode for confidential parts.")).setPositiveButton(tr("OK","OK"),null).show();}).setNegativeButton(tr("Schließen","Close"),null).show();}
     private void presets(){String raw=getPreferences(0).getString("presets","");ArrayList<String> entries=new ArrayList<>();for(String x:raw.split("\\n"))if(!x.trim().isEmpty())entries.add(x);entries.add(tr("Neue Besetzung speichern …","Save a new instrumentation …"));new AlertDialog.Builder(this).setTitle(tr("Besetzungsvorlagen","Instrumentation presets")).setItems(entries.toArray(new String[0]),(d,w)->{if(w==entries.size()-1){EditText e=new EditText(this);e.setHint(tr("Sopran, Alt, Tenor, Bass","Soprano, Alto, Tenor, Bass"));new AlertDialog.Builder(this).setTitle(tr("Neue Besetzung","New instrumentation")).setView(e).setPositiveButton(tr("Speichern","Save"),(q,k)->{String s=e.getText().toString().trim().replace('\n',',');if(!s.isEmpty())getPreferences(0).edit().putString("presets",raw.isEmpty()?s:raw+"\n"+s).apply();}).setNegativeButton(tr("Abbrechen","Cancel"),null).show();}else{String s=entries.get(w);new AlertDialog.Builder(this).setTitle(s).setItems(new String[]{tr("Als Stimmenfolge verwenden","Use as part sequence"),tr("Vorlage löschen","Delete preset")},(q,k)->{if(k==0){getPreferences(0).edit().putString("lastSequence",s).apply();if(project!=null)nameSequence();else toast(tr("Vorlage ausgewählt. Zuerst eine PDF öffnen.","Preset selected. Open a PDF first."));}else{entries.remove(w);entries.remove(entries.size()-1);getPreferences(0).edit().putString("presets",android.text.TextUtils.join("\n",entries)).apply();}}).show();}}).setNegativeButton(tr("Schließen","Close"),null).show();}
