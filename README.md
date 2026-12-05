@@ -58,7 +58,6 @@ PartiSplit is inspired by [Partifi](https://partifi.org), a well-established web
 * **Updated menu:** Help, Settings, Contact and Legal notice have distinct icons. The existing detection, PDF quality, preset, page and zoom options are grouped under Settings.
 * **Contact and legal notice:** Contact opens an email draft. The legal notice contains the developer name, location, website and a link to the PartiSplit repository.
 * **Clearer main screen:** Open PDF, Projects and Menu have a stronger teal tint to distinguish them from the editing controls. The developer credit and website link are now shown only in the legal notice.
-* **Update compatibility:** Same application ID and release certificate as v0.3.1, retaining existing projects and settings.
 
 ---
 
